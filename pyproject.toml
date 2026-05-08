@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numerical"
+version = "1.0.0"
+description = "Biblioteca de métodos numéricos em Python"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Miguel Mochizuki Silva" }
+]
+keywords = [
+    "numerical methods",
+    "scientific computing",
+    "root finding",
+    "integration",
+    "differentiation",
+    "ode"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics"
+]
+
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/MiguelMochizukiDev/numerical"
+Repository = "https://github.com/MiguelMochizukiDev/numerical"
+Issues = "https://github.com/MiguelMochizukiDev/numerical/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["numerical*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 79
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 79
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP"
+]
+
+ignore = [
+    "E501"
+]
